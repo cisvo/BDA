@@ -1,0 +1,52 @@
+[
+  {
+    "kiem_tra": "fact_orders.csv có số dòng bằng bảng Gold",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "99092 và 99092"
+  },
+  {
+    "kiem_tra": "order_id trong fact_orders.csv không trùng",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": ""
+  },
+  {
+    "kiem_tra": "fact_order_items.csv có số dòng bằng bảng Gold",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "112279 và 112279"
+  },
+  {
+    "kiem_tra": "(order_id, order_item_id) trong fact_order_items.csv không trùng",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": ""
+  },
+  {
+    "kiem_tra": "Doanh thu khớp giữa bảng đơn và bảng món hàng",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "13,181,027.13 và 13,181,027.13"
+  },
+  {
+    "kiem_tra": "Doanh thu khớp với bảng doanh thu theo tháng của Bước 4",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "13,181,027.13 và 13,181,027.13"
+  },
+  {
+    "kiem_tra": "Doanh thu khớp với thẻ KPI",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "13,181,027.13 và 13,181,027.13"
+  },
+  {
+    "kiem_tra": "Số đơn trong bảng nhóm trễ khớp với fact_orders.csv",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "95560 và 95560"
+  },
+  {
+    "kiem_tra": "Doanh thu người bán xếp hạng không vượt tổng doanh thu",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": "10,128,929.40 và 13,181,027.13"
+  },
+  {
+    "kiem_tra": "Mỗi người bán chỉ có một dòng",
+    "ket_qua": "ĐẠT",
+    "chi_tiet": ""
+  }
+]

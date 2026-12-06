@@ -1,0 +1,8 @@
+﻿chi_so,gia_tri,don_vi,dinh_nghia
+Doanh thu hàng hóa (đơn delivered),13181027.13,tiền tệ gốc của dữ liệu,"Tổng price của các đơn delivered, không gồm phí vận chuyển"
+Số đơn delivered,96211.0,đơn,Đơn có trạng thái delivered trong giai đoạn 2017-01 đến 2018-08
+Giá trị đơn trung bình (AOV),137.001,tiền tệ gốc của dữ liệu,Doanh thu chia số đơn delivered
+Tỷ lệ giao trễ,6.789,%,Đơn delivered có ngày giao thực tế sau ngày dự kiến (so theo ngày)
+Điểm review trung bình,4.156,điểm,Điểm review mới nhất của đơn delivered
+Tỷ lệ khách mua từ hai lần trở lên,3.046,%,"Trên số khách có ít nhất một đơn hợp lệ, tính theo customer_unique_id"
+Tỷ lệ quay lại trong 90 ngày,2.31,%,"Khách mua lần hai trong 90 ngày kể từ đơn đầu, chỉ xét khách đủ thời gian quan sát"

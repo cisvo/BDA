@@ -1,0 +1,4 @@
+﻿mo_hinh,auc_test
+Baseline: xếp theo số ngày trễ,0.5798638287440392
+Logistic bỏ biến giao hàng,0.5983997117588138
+Logistic đầy đủ (mô hình chốt),0.7029981128620423

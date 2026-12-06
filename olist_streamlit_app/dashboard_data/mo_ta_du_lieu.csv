@@ -1,0 +1,16 @@
+﻿ten_file,mo_ta,moi_dong_la,trang_dashboard,so_dong,so_cot
+fact_orders.csv,"Bảng đơn hàng đã làm sạch, một dòng một đơn. Cột items_value là tiền hàng, doanh thu chỉ tính khi is_delivered = 1.",một đơn hàng,"1, 2, 3",99092,25
+fact_order_items.csv,"Bảng món hàng, một dòng một món trong đơn. Dùng cho doanh thu theo danh mục và người bán, không cộng cột cấp đơn ở bảng này.",một món hàng trong đơn,"1, 4",112279,11
+q1_doanh_thu_theo_thang.csv,"Doanh thu, số đơn, AOV, tăng trưởng so với tháng trước theo tháng (đơn delivered).",một tháng đặt hàng,1,20,8
+q1_doanh_thu_theo_danh_muc.csv,Doanh thu theo danh mục kèm tỷ trọng lũy kế (Pareto).,một danh mục,1,74,6
+q1_theo_bang.csv,"Doanh thu, tỷ lệ trễ, điểm review, tọa độ theo bang của khách.",một bang,1,27,10
+q2_diem_theo_nhom_tre.csv,Điểm review theo mức độ trễ so với ngày dự kiến.,một nhóm mức trễ,2,5,5
+q2_tre_va_diem_theo_thang.csv,Tỷ lệ giao trễ và điểm review theo tháng đặt hàng.,một tháng đặt hàng,2,20,4
+q2_chenh_lech_hieu_chinh.csv,"Chênh lệch điểm đơn trễ so với đúng hạn: thô và sau khi so sánh trong cùng bang, cùng danh mục.",một cách tính,2,3,3
+q3_cohort_retention.csv,Tỷ lệ khách còn hoạt động theo tháng kể từ tháng mua đầu (ô chưa quan sát được đã bỏ).,một cohort và một tháng k,3,210,4
+q3_quay_lai_theo_dac_diem_don_dau.csv,"Tỷ lệ quay lại trong 90 ngày theo đặc điểm đơn đầu, kèm sai số 95%.",một nhóm của một biến,3,39,6
+q3_quay_lai_khac_ngay.csv,Như bảng trên nhưng bỏ các đơn thứ hai trong cùng ngày với đơn đầu.,một nhóm của một biến,3,11,6
+q4_bang_diem_nguoi_ban.csv,"Bảng điểm người bán đủ điều kiện xếp hạng: doanh thu, điểm hiệu chỉnh, tỷ lệ trễ, nhóm.",một người bán,4,614,12
+q4_tom_tat_nhom_nguoi_ban.csv,Tóm tắt bốn nhóm người bán theo quy mô và chất lượng.,một nhóm người bán,4,4,6
+ml_auc_test.csv,AUC trên tập test của mô hình dự đoán đơn bị 1 đến 2 sao và các mô hình so sánh.,một mô hình,Phụ lục,3,2
+kpi_tong_quan.csv,Các chỉ số tổng quan cho thẻ số của dashboard.,một chỉ số,1,7,4
