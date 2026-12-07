@@ -132,8 +132,12 @@ THANG = sorted(O["purchase_month"].unique())
 # ---------------------------------------------------------------- thanh bên
 st.sidebar.title("📦 Olist")
 st.sidebar.caption("Phân tích dữ liệu lớn trong đầu tư và kinh doanh")
-TRANG = st.sidebar.radio("Trang", ["1. Tổng quan", "2. Giao hàng và review", "3. Khách quay lại",
-                                   "4. Người bán", "5. Mô hình và dữ liệu"], label_visibility="collapsed")
+DS_TRANG = ["1. Tổng quan", "2. Giao hàng và review", "3. Khách quay lại", "4. Người bán", "5. Mô hình và dữ liệu"]
+try:   # mở thẳng một trang bằng đường dẫn, ví dụ http://localhost:8501/?trang=3
+    trang_mac_dinh = min(max(int(st.query_params.get("trang", 1)), 1), len(DS_TRANG)) - 1
+except ValueError:
+    trang_mac_dinh = 0
+TRANG = st.sidebar.radio("Trang", DS_TRANG, index=trang_mac_dinh, label_visibility="collapsed")
 
 m1, m2, bang_chon = THANG[0], THANG[-1], None
 if TRANG in ("1. Tổng quan", "2. Giao hàng và review"):
@@ -402,7 +406,7 @@ def trang_nguoi_ban():
         st.warning("Không có người bán nào phù hợp với bộ lọc.")
         return
 
-    cau_hinh = {  # nhóm cần xử lý màu cam, nhóm tốt màu xanh, hai nhóm nhỏ màu xám khác ký hiệu
+    cau_hinh = {  # nhóm ưu tiên xử lý màu cam, nhóm tốt màu xanh, hai nhóm nhỏ màu xám khác ký hiệu
         "Doanh thu lớn, chất lượng thấp (ưu tiên xử lý)": (CAM, "circle", 9),
         "Ngôi sao": (XANH, "circle", 9),
         "Quy mô nhỏ, chất lượng thấp (theo dõi)": (XAM, "x", 8),
@@ -441,10 +445,10 @@ def trang_nguoi_ban():
         fig = go.Figure(go.Bar(x=t["ty_trong_doanh_thu_%"], y=t["nhom"].str.split(" \\(").str[0], orientation="h", marker_color=mau,
                                text=[f"{so(v, 1)}% ({n} người)" for v, n in zip(t["ty_trong_doanh_thu_%"], t["so_nguoi_ban"])],
                                textposition="outside", cliponaxis=False,
-                               hovertemplate="%{y}<br>%{x:.1f}% doanh thu<extra></extra>"))
+                               hovertemplate="%{y}<br>%{x:.1f}% doanh thu của người bán được xếp hạng<extra></extra>"))
         fig.update_layout(bargap=0.4)
         fig.update_xaxes(range=[0, 80])
-        ve(dinh_dang(fig, 330, "Mỗi nhóm chiếm bao nhiêu % doanh thu"))
+        ve(dinh_dang(fig, 330, "% doanh thu của người bán được xếp hạng, theo nhóm"))
         bang_so(tt)
     with cb:
         uu_tien = q4[q4["nhom"].str.contains("ưu tiên")].sort_values("doanh_thu", ascending=False)
@@ -460,9 +464,9 @@ def trang_nguoi_ban():
     p = tt[tt["nhom"].str.contains("ưu tiên")].iloc[0]
     s_ = tt[tt["nhom"] == "Ngôi sao"].iloc[0]
     hop_nhan_xet([
-        f"Nhóm **ưu tiên xử lý** có {int(p['so_nguoi_ban'])} người bán nhưng chiếm **{so(p['ty_trong_doanh_thu_%'], 1)}%** doanh thu, "
+        f"Nhóm **ưu tiên xử lý** có {int(p['so_nguoi_ban'])} người bán nhưng chiếm **{so(p['ty_trong_doanh_thu_%'], 1)}%** doanh thu của các người bán được xếp hạng, "
         f"điểm trung bình {so(p['diem_tb'], 2)} và tỷ lệ trễ {so(p['ty_le_tre_tb'] * 100, 1)}%. Đây là nhóm đáng can thiệp trước.",
-        f"Nhóm **Ngôi sao** ({int(s_['so_nguoi_ban'])} người) đóng góp {so(s_['ty_trong_doanh_thu_%'], 1)}% doanh thu với điểm {so(s_['diem_tb'], 2)} "
+        f"Nhóm **Ngôi sao** ({int(s_['so_nguoi_ban'])} người) đóng góp {so(s_['ty_trong_doanh_thu_%'], 1)}% doanh thu (cùng cách tính) với điểm {so(s_['diem_tb'], 2)} "
         f"và trễ chỉ {so(s_['ty_le_tre_tb'] * 100, 1)}%.",
         "Cải thiện giao hàng của nhóm ưu tiên xử lý là hướng khả thi nhất vì ở trang 2 mức trễ đi kèm điểm review thấp rõ rệt. "
         "Tuy vậy, ta chưa chứng minh được việc giảm trễ sẽ nâng điểm lên bằng đó.",
